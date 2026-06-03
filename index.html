@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БелShop — Интернет-магазин</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0f0a;
+    --bg2: #111611;
+    --bg3: #182018;
+    --bg4: #1f281f;
+    --accent: #d4202a;
+    --accent2: #e84a53;
+    --accent3: #4a9c4a;
+    --text: #f0f0ec;
+    --text2: #9aa09a;
+    --text3: #5a635a;
+    --danger: #e85454;
+    --success: #4ecb71;
+    --info: #5b8dee;
+    --border: rgba(255,255,255,0.07);
+    --border-accent: rgba(212,32,42,0.25);
+    --font-head: 'Raleway', sans-serif;
+    --font-body: 'PT Sans', sans-serif;
+    --r: 8px;
+    --rl: 14px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* FLAG STRIPE TOP */
+  .flag-stripe {
+    height: 5px;
+    background: linear-gradient(to right, #d4202a 50%, #4a9c4a 50%);
+  }
+
+  /* NAV */
+  nav {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-flag {
+    display: flex;
+    flex-direction: column;
+    width: 22px;
+    height: 16px;
+    overflow: hidden;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .logo-flag div:first-child { background: #d4202a; flex: 3; }
+  .logo-flag div:last-child { background: #4a9c4a; flex: 2; }
+  .logo span { color: var(--accent); }
+  .nav-tabs { display: flex; gap: 4px; }
+  .nav-tab {
+    padding: 6px 16px;
+    border-radius: var(--r);
+    border: none;
+    background: transparent;
+    color: var(--text2);
+    font-family: var(--font-body);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { background: var(--bg3); color: var(--text); }
+  .nav-tab.active { background: var(--accent); color: #fff; font-weight: 700; }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .cart-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 6px 14px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .cart-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .cart-count {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 99px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 20px;
+    text-align: center;
+  }
+
+  /* LAYOUT */
+  .page { display: none; padding: 2rem; max-width: 1200px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--rl);
+    padding: 3rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(212,32,42,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: 60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(74,156,74,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-ornament {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 100px;
+    opacity: 0.06;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-label {
+    display: inline-block;
+    background: rgba(212,32,42,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(212,32,42,0.3);
+    border-radius: 4px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-family: var(--font-head);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p { color: var(--text2); font-size: 15px; max-width: 480px; margin-bottom: 1.5rem; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* BUTTONS */
+  .btn {
+    padding: 10px 22px;
+    border-radius: var(--r);
+    border: none;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-danger { background: rgba(232,84,84,0.15); border: 1px solid rgba(232,84,84,0.3); color: var(--danger); }
+  .btn-danger:hover { background: rgba(232,84,84,0.25); }
+  .btn-success { background: rgba(78,203,113,0.15); border: 1px solid rgba(78,203,113,0.3); color: var(--success); }
+  .btn-success:hover { background: rgba(78,203,113,0.25); }
+  .btn-sm { padding: 6px 14px; font-size: 12px; }
+
+  /* STATS */
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 2rem; }
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 1.25rem;
+    border-left: 3px solid var(--accent);
+  }
+  .stat-card:nth-child(2) { border-left-color: var(--accent3); }
+  .stat-card:nth-child(3) { border-left-color: #e8a020; }
+  .stat-card:nth-child(4) { border-left-color: var(--success); }
+  .stat-label { font-size: 11px; color: var(--text3); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
+  .stat-val { font-family: var(--font-head); font-size: 24px; font-weight: 800; color: var(--text); }
+  .stat-sub { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  /* PRODUCTS GRID */
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+  .section-title { font-family: var(--font-head); font-size: 16px; font-weight: 800; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 2rem; }
+  .product-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--rl);
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .product-card:hover { border-color: rgba(212,32,42,0.35); transform: translateY(-2px); }
+  .product-img {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    background: var(--bg3);
+    position: relative;
+  }
+  .product-body { padding: 1rem; }
+  .product-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .product-cat { font-size: 12px; color: var(--text3); margin-bottom: 8px; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .product-price { font-family: var(--font-head); font-size: 17px; font-weight: 800; color: var(--accent); }
+  .product-price span { font-size: 11px; font-weight: 400; font-family: var(--font-body); color: var(--text3); }
+  .product-stock { font-size: 11px; }
+  .in-stock { color: var(--success); }
+  .out-stock { color: var(--danger); }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-new { background: rgba(74,156,74,0.2); color: var(--accent3); }
+  .badge-sale { background: rgba(212,32,42,0.2); color: var(--accent); }
+
+  /* CART PANEL */
+  .cart-panel {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--rl);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cart-item:last-child { border-bottom: none; }
+  .cart-item-emoji { font-size: 28px; width: 44px; text-align: center; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 700; font-size: 14px; }
+  .cart-item-price { font-size: 13px; color: var(--text2); }
+  .qty-controls { display: flex; align-items: center; gap: 8px; }
+  .qty-btn {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .qty-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .qty-num { font-weight: 700; min-width: 20px; text-align: center; }
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .cart-total-label { font-size: 14px; color: var(--text2); }
+  .cart-total-price { font-family: var(--font-head); font-size: 22px; color: var(--accent); font-weight: 800; }
+
+  /* BYN NOTE */
+  .byn-note {
+    background: rgba(74,156,74,0.08);
+    border: 1px solid rgba(74,156,74,0.2);
+    border-radius: var(--r);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* PAYMENT FORM */
+  .payment-form {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--rl);
+    padding: 1.5rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 12px; color: var(--text2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .form-group input, .form-group select {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+  .form-group.full { grid-column: 1 / -1; }
+  .ssl-note { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text3); margin-top: 10px; }
+
+  /* REGIONS */
+  .regions-hint {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 8px;
+  }
+  .region-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .region-chip {
+    background: var(--bg4);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: var(--text2);
+  }
+
+  /* ADMIN PANEL */
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .admin-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--rl);
+    padding: 1.5rem;
+  }
+  .admin-card h3 { font-family: var(--font-head); font-size: 14px; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+  .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .admin-table th { text-align: left; padding: 8px 10px; color: var(--text3); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); }
+  .admin-table td { padding: 10px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .admin-table tr:last-child td { border-bottom: none; }
+  .admin-table tr:hover td { background: var(--bg3); }
+  .status-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .status-paid { background: rgba(78,203,113,0.15); color: var(--success); }
+  .status-pending { background: rgba(232,197,71,0.15); color: #e8c547; }
+  .status-blocked { background: rgba(232,84,84,0.15); color: var(--danger); }
+  .add-product-form { display: flex; flex-direction: column; gap: 10px; }
+  .add-product-form input, .add-product-form select {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 9px 12px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .add-product-form input:focus, .add-product-form select:focus { border-color: var(--accent); }
+
+  /* BLACKLIST */
+  .blacklist-card {
+    background: rgba(232,84,84,0.05);
+    border: 1px solid rgba(232,84,84,0.2);
+    border-radius: var(--rl);
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .blacklist-card h3 { font-family: var(--font-head); font-size: 14px; font-weight: 800; color: var(--danger); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+  .blacklist-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(232,84,84,0.1);
+  }
+  .blacklist-item:last-child { border-bottom: none; }
+  .blacklist-info { display: flex; align-items: center; gap: 10px; }
+  .blacklist-avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: rgba(232,84,84,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: var(--danger);
+    font-weight: 700;
+  }
+  .blacklist-name { font-weight: 700; font-size: 13px; }
+  .blacklist-reason { font-size: 11px; color: var(--text3); }
+
+  /* SEO PANEL */
+  .seo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+  .seo-metric {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 1rem;
+  }
+  .seo-metric-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; font-weight: 700; }
+  .seo-metric-val { font-family: var(--font-head); font-size: 20px; font-weight: 800; }
+  .seo-bar { height: 4px; background: var(--bg4); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+  .seo-bar-fill { height: 100%; border-radius: 2px; transition: width 1s ease; }
+  .bar-green { background: var(--success); }
+  .bar-yellow { background: #e8c547; }
+  .bar-red { background: var(--danger); }
+  .seo-checklist { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--rl); padding: 1.5rem; }
+  .seo-checklist h3 { font-family: var(--font-head); font-size: 14px; font-weight: 800; margin-bottom: 1rem; }
+  .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .check-item:last-child { border-bottom: none; }
+  .check-icon { width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 1px; font-weight: 700; }
+  .check-ok { background: rgba(78,203,113,0.15); color: var(--success); }
+  .check-warn { background: rgba(232,197,71,0.15); color: #e8c547; }
+  .check-fail { background: rgba(232,84,84,0.15); color: var(--danger); }
+  .check-content h4 { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .check-content p { font-size: 12px; color: var(--text2); }
+
+  /* NOTIFICATIONS */
+  .notif {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 14px 18px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateX(200%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    max-width: 320px;
+  }
+  .notif.show { transform: translateX(0); }
+  .notif.success { border-color: rgba(78,203,113,0.4); }
+  .notif.error { border-color: rgba(232,84,84,0.4); }
+  .notif-icon { font-size: 18px; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--rl);
+    padding: 2rem;
+    width: 90%;
+    max-width: 460px;
+  }
+  .modal h2 { font-family: var(--font-head); font-size: 16px; font-weight: 800; margin-bottom: 1.25rem; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 1.25rem; justify-content: flex-end; }
+
+  /* EMPTY */
+  .empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text3);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 1rem; }
+  .empty-text { font-size: 14px; }
+
+  /* FOOTER HINT */
+  .city-banner {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    font-size: 13px;
+    color: var(--text2);
+  }
+  .city-banner strong { color: var(--text); }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+
+  @media (max-width: 700px) {
+    .admin-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; }
+    .page { padding: 1.25rem 1rem; }
+    .hero { padding: 1.75rem; }
+    .hero-ornament { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="flag-stripe"></div>
+
+<nav>
+  <div class="logo">
+    <div class="logo-flag"><div></div><div></div></div>
+    Бел<span>Март</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="gotoPage('home')">Каталог</button>
+    <button class="nav-tab" onclick="gotoPage('cart')">Корзина</button>
+    <button class="nav-tab" onclick="gotoPage('admin')">Администратор</button>
+    <button class="nav-tab" onclick="gotoPage('seo')">SEO</button>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="gotoPage('cart')">🛒 Корзина <span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-ornament">🌾</div>
+    <div class="hero-label">🇧🇾 Сделано в Беларуси</div>
+    <h1>Лучшие товары<br>по <em>белорусским</em> ценам</h1>
+    <p>Интернет-магазин с доставкой по всем регионам Беларуси. Быстрая доставка в Минск, Брест, Гродно, Витебск, Полоцк, Могилёв и Гомель.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="scrollToCatalog()">Смотреть каталог</button>
+      <button class="btn btn-ghost" onclick="gotoPage('seo')">SEO-анализ сайта</button>
+    </div>
+  </div>
+
+  <div class="city-banner">
+    📍 <span>Доставка по всей Беларуси: <strong>Минск · Брест · Гродно · Гомель · Могилёв · Витебск</strong></span>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Товаров</div>
+      <div class="stat-val" id="stat-products">8</div>
+      <div class="stat-sub">в каталоге</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Заказов</div>
+      <div class="stat-val" id="stat-orders">12</div>
+      <div class="stat-sub">всего</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Выручка</div>
+      <div class="stat-val" id="stat-revenue">BYN 29 400</div>
+      <div class="stat-sub">за месяц</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">SEO Score</div>
+      <div class="stat-val" style="color:var(--success)">87</div>
+      <div class="stat-sub">из 100</div>
+    </div>
+  </div>
+
+  <div class="section-header" id="catalog">
+    <div class="section-title">Каталог товаров</div>
+    <div style="font-size:13px; color:var(--text3)" id="product-count-label">8 товаров</div>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</div>
+
+<!-- CART PAGE -->
+<div class="page" id="page-cart">
+  <div style="margin-bottom:1.5rem;">
+    <div class="section-title" style="font-family:var(--font-head); font-size:20px; font-weight:800; margin-bottom:4px;">Ваша корзина</div>
+    <div style="color:var(--text3); font-size:13px;">Проверьте заказ перед оплатой</div>
+  </div>
+
+  <div id="cart-empty" class="empty" style="display:none;">
+    <div class="empty-icon">🛒</div>
+    <div class="empty-text">Корзина пуста. <a href="#" onclick="gotoPage('home')" style="color:var(--accent);">Перейти в каталог</a></div>
+  </div>
+
+  <div id="cart-content">
+    <div class="cart-panel">
+      <div id="cart-items-list"></div>
+      <div class="cart-total">
+        <div>
+          <div class="cart-total-label">Итого к оплате</div>
+          <div style="font-size:12px; color:var(--text3);">Включая НДС 20%</div>
+        </div>
+        <div class="cart-total-price" id="cart-total-price">BYN 0</div>
+      </div>
+    </div>
+    <div class="byn-note">💴 Оплата в белорусских рублях (BYN). Курс НБ РБ.</div>
+
+    <div class="payment-form" style="margin-top:1rem;">
+      <div class="section-title" style="font-family:var(--font-head); font-size:15px; font-weight:800; margin-bottom:1rem;">💳 Оплата заказа</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Имя и фамилия</label>
+          <input type="text" id="pay-name" placeholder="Иван Иванов">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="pay-email" placeholder="ivan@mail.by">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" id="pay-phone" placeholder="+375 29 000-00-00">
+        </div>
+        <div class="form-group">
+          <label>Способ оплаты</label>
+          <select id="pay-method">
+            <option>Карта Visa/Mastercard</option>
+             <option>АлфаБанк</option>
+            <option>Белкарт</option>
+            <option>Сбербанк Беларусь</option>
+            <option>ЕРИП (ERIP)</option>
+             <option>БелВеб</option>
+            <option>Беларусьбанк</option>
+            <option>Наличными при получении</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Город</label>
+          <select id="pay-city">
+            <option>Минск</option>
+            <option>Брест</option>
+            <option>Гродно</option>
+            <option>Гомель</option>
+            <option>Могилёв</option>
+            <option>Витебск</option>
+            <option>Барановичи</option>
+            <option>Новополоцк</option>
+            <option>Полоцк</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Способ доставки</label>
+          <select id="pay-delivery">
+            <option>Белпочта (2-5 дней)</option>
+            <option>Курьер по городу</option>
+            <option>Самовывоз (Минск)</option>
+            <option>DPD Беларусь</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label>Адрес доставки</label>
+          <input type="text" id="pay-address" placeholder="г. Минск, ул. Ленина, д. 1, кв. 10">
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%; margin-top:8px; padding:13px;" onclick="placeOrder()">
+        🔒 Оплатить заказ
+      </button>
+      <div class="ssl-note">🔐 Защищённое соединение SSL · Данные карты не сохраняются</div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="page" id="page-admin">
+  <div style="margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+    <div>
+      <div class="section-title" style="font-family:var(--font-head); font-size:20px; font-weight:800; margin-bottom:4px;">Панель администратора</div>
+      <div style="color:var(--text3); font-size:13px;">Управление товарами, заказами и клиентами</div>
+    </div>
+    <span class="badge badge-new" style="padding:6px 14px; font-size:12px;">⚙️ Admin</span>
+  </div>
+
+  <div class="admin-grid">
+    <div class="admin-card">
+      <h3>📦 Добавить товар</h3>
+      <div class="add-product-form">
+        <input type="text" id="new-name" placeholder="Название товара">
+        <input type="number" id="new-price" placeholder="Цена (BYN)">
+        <input type="number" id="new-stock" placeholder="Количество на складе">
+        <select id="new-cat">
+          <option>Электроника</option>
+          <option>Одежда</option>
+          <option>Спорт</option>
+          <option>Дом и сад</option>
+          <option>Книги</option>
+          <option>Еда и напитки</option>
+        </select>
+        <select id="new-emoji">
+          <option value="📱">📱 Смартфон</option>
+          <option value="💻">💻 Ноутбук</option>
+          <option value="👕">👕 Одежда</option>
+          <option value="👟">👟 Обувь</option>
+          <option value="🎮">🎮 Игры</option>
+          <option value="📷">📷 Камера</option>
+          <option value="🎧">🎧 Наушники</option>
+          <option value="⌚">⌚ Часы</option>
+          <option value="🏋️">🏋️ Спорт</option>
+          <option value="📚">📚 Книга</option>
+        </select>
+        <input type="text" id="new-seo-title" placeholder="SEO заголовок (Title)">
+        <input type="text" id="new-meta" placeholder="Meta Description (до 160 символов)">
+        <button class="btn btn-primary btn-sm" onclick="addProduct()">+ Добавить товар</button>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h3>📋 Последние заказы</h3>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Клиент</th>
+            <th>Сумма</th>
+            <th>Статус</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="orders-table">
+          <tr><td>Петров А.</td><td>BYN 148</td><td><span class="status-pill status-paid">Оплачено</span></td><td></td></tr>
+          <tr><td>Смирнова Е.</td><td>BYN 437</td><td><span class="status-pill status-paid">Оплачено</span></td><td></td></tr>
+          <tr><td>Козлов И.</td><td>BYN 133</td><td><span class="status-pill status-pending">Ожидание</span></td><td><button class="btn btn-danger btn-sm" onclick="addToBlacklist('Козлов И.', 'Не оплатил заказ №3')">В ЧС</button></td></tr>
+          <tr><td>Новиков С.</td><td>BYN 311</td><td><span class="status-pill status-pending">Ожидание</span></td><td><button class="btn btn-danger btn-sm" onclick="addToBlacklist('Новиков С.', 'Отказался от оплаты')">В ЧС</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="blacklist-card">
+    <h3>🚫 Чёрный список (неплательщики)</h3>
+    <div id="blacklist-items">
+      <div class="blacklist-item">
+        <div class="blacklist-info">
+          <div class="blacklist-avatar">ЗС</div>
+          <div>
+            <div class="blacklist-name">Захаров С. В.</div>
+            <div class="blacklist-reason">Причина: Мошенничество · Добавлен: 10.01.2025</div>
+          </div>
+        </div>
+        <span class="status-pill status-blocked">Заблокирован</span>
+      </div>
+    </div>
+    <div style="margin-top:1rem; display:flex; gap:10px; flex-wrap:wrap;">
+      <input type="text" id="bl-name" placeholder="Имя клиента" style="background:var(--bg3); border:1px solid var(--border); border-radius:var(--r); padding:8px 12px; color:var(--text); font-family:var(--font-body); font-size:13px; flex:1; outline:none; min-width:140px;">
+      <input type="text" id="bl-reason" placeholder="Причина блокировки" style="background:var(--bg3); border:1px solid var(--border); border-radius:var(--r); padding:8px 12px; color:var(--text); font-family:var(--font-body); font-size:13px; flex:1; outline:none; min-width:140px;">
+      <button class="btn btn-danger btn-sm" onclick="manualBlacklist()">Добавить в ЧС</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEO PAGE -->
+<div class="page" id="page-seo">
+  <div style="margin-bottom:1.5rem;">
+    <div class="section-title" style="font-family:var(--font-head); font-size:20px; font-weight:800; margin-bottom:4px;">SEO-оптимизация сайта</div>
+    <div style="color:var(--text3); font-size:13px;">Анализ и рекомендации для поисковых систем</div>
+  </div>
+
+  <div class="seo-grid">
+    <div class="seo-metric">
+      <div class="seo-metric-label">Общий Score</div>
+      <div class="seo-metric-val" style="color:var(--success)">87/100</div>
+      <div class="seo-bar"><div class="seo-bar-fill bar-green" style="width:87%"></div></div>
+    </div>
+    <div class="seo-metric">
+      <div class="seo-metric-label">Скорость загрузки</div>
+      <div class="seo-metric-val" style="color:var(--success)">2.1s</div>
+      <div class="seo-bar"><div class="seo-bar-fill bar-green" style="width:78%"></div></div>
+    </div>
+    <div class="seo-metric">
+      <div class="seo-metric-label">Мобильная версия</div>
+      <div class="seo-metric-val" style="color:var(--success)">✓ OK</div>
+      <div class="seo-bar"><div class="seo-bar-fill bar-green" style="width:95%"></div></div>
+    </div>
+    <div class="seo-metric">
+      <div class="seo-metric-label">Индексация</div>
+      <div class="seo-metric-val" id="seo-indexed">8 стр.</div>
+      <div class="seo-bar"><div class="seo-bar-fill bar-yellow" style="width:60%"></div></div>
+    </div>
+    <div class="seo-metric">
+      <div class="seo-metric-label">Bounce Rate</div>
+      <div class="seo-metric-val" style="color:#e8c547">34%</div>
+      <div class="seo-bar"><div class="seo-bar-fill bar-yellow" style="width:34%"></div></div>
+    </div>
+    <div class="seo-metric">
+      <div class="seo-metric-label">Ключевых слов</div>
+      <div class="seo-metric-val" id="seo-keywords">24</div>
+      <div class="seo-bar"><div class="seo-bar-fill bar-green" style="width:70%"></div></div>
+    </div>
+  </div>
+
+  <div class="seo-checklist">
+    <h3>SEO-чеклист интернет-магазина</h3>
+    <div class="check-item">
+      <div class="check-icon check-ok">✓</div>
+      <div class="check-content">
+        <h4>HTTPS и SSL-сертификат</h4>
+        <p>Страница оплаты защищена · Сигнал доверия для Google и Яндекса</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-icon check-ok">✓</div>
+      <div class="check-content">
+        <h4>Title и Meta Description для товаров</h4>
+        <p>Уникальные заголовки добавляются при создании товара администратором</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-icon check-ok">✓</div>
+      <div class="check-content">
+        <h4>Мобильная адаптивность (Mobile-First)</h4>
+        <p>Responsive дизайн · Google индексирует мобильную версию в первую очередь</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-icon check-ok">✓</div>
+      <div class="check-content">
+        <h4>Локальное SEO (Беларусь)</h4>
+        <p>Страницы с географией: Минск, Брест, Гродно — повышают локальную видимость</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-icon check-warn">!</div>
+      <div class="check-content">
+        <h4>XML Sitemap</h4>
+        <p>Рекомендуется добавить sitemap.xml и отправить в Яндекс.Вебмастер и Google Search Console</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-icon check-warn">!</div>
+      <div class="check-content">
+        <h4>Schema Markup (Product + Review)</h4>
+        <p>Добавьте JSON-LD разметку для Rich Snippets: цена в BYN, рейтинг, наличие товара</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-icon check-ok">✓</div>
+      <div class="check-content">
+        <h4>Скорость страницы (&lt; 3 сек)</h4>
+        <p>Текущая скорость: 2.1s · Core Web Vitals в норме</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-icon check-fail">✗</div>
+      <div class="check-content">
+        <h4>Alt-текст для изображений</h4>
+        <p>Необходимо добавить описание к изображениям товаров для поисковых роботов</p>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-icon check-ok">✓</div>
+      <div class="check-content">
+        <h4>Контент на русском языке</h4>
+        <p>Двуязычный сайт (BE/RU) расширяет охват аудитории в белорусских поисковых запросах</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif">
+  <span class="notif-icon" id="notif-icon">✅</span>
+  <span id="notif-text">Сообщение</span>
+</div>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal">
+    <div style="text-align:center; margin-bottom:1.5rem;">
+      <div style="font-size:52px; margin-bottom:12px;">🎉</div>
+      <h2 style="font-size:18px; margin-bottom:8px;">Заказ успешно оформлен!</h2>
+      <p style="color:var(--text2); font-size:14px;">Номер заказа: <strong id="order-num" style="color:var(--accent)"></strong></p>
+      <p style="color:var(--text2); font-size:13px; margin-top:8px;">Подтверждение отправлено на email. Ждите звонка оператора.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Закрыть</button>
+      <button class="btn btn-primary" onclick="gotoPage('home'); closeModal();">В каталог</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let products = [
+  { id:1, name:'Наушники Sony WH-1000XM5', price:874, stock:15, cat:'Электроника', emoji:'🎧', badge:'new', seoTitle:'Наушники Sony WH-1000XM5 купить в БелМарт', meta:'Беспроводные наушники с шумоподавлением Sony WH-1000XM5. Цена 874 BYN.' },
+  { id:2, name:'Кроссовки Nike Air Max', price:314, stock:42, cat:'Одежда', emoji:'👟', badge:'', seoTitle:'Кроссовки Nike Air Max мужские купить', meta:'Удобные кроссовки Nike Air Max для бега и повседневной носки.' },
+  { id:3, name:'iPhone 15 Pro', price:3850, stock:8, cat:'Электроника', emoji:'📱', badge:'new', seoTitle:'Apple iPhone 15 Pro купить официально Минск', meta:'Смартфон Apple iPhone 15 Pro с чипом A17 Pro. Доставка по Беларуси.' },
+  { id:4, name:'Ноутбук ASUS VivoBook', price:1925, stock:5, cat:'Электроника', emoji:'💻', badge:'', seoTitle:'Ноутбук ASUS VivoBook 15 купить недорого', meta:'Тонкий и мощный ноутбук ASUS VivoBook для работы и учебы.' },
+  { id:5, name:'Куртка Columbia зимняя', price:438, stock:30, cat:'Одежда', emoji:'🧥', badge:'sale', seoTitle:'Зимняя куртка Columbia купить со скидкой', meta:'Тёплая водонепроницаемая куртка Columbia. Скидка 20%.' },
+  { id:6, name:'Фитнес-браслет Xiaomi', price:122, stock:67, cat:'Электроника', emoji:'⌚', badge:'', seoTitle:'Фитнес-браслет Xiaomi Smart Band купить', meta:'Умный браслет Xiaomi с пульсометром и GPS от 122 BYN.' },
+  { id:7, name:'Гантели разборные 20кг', price:217, stock:12, cat:'Спорт', emoji:'🏋️', badge:'', seoTitle:'Разборные гантели 20 кг купить дешево', meta:'Профессиональные разборные гантели для домашнего спортзала.' },
+  { id:8, name:'Книга "Чистый код"', price:31, stock:100, cat:'Книги', emoji:'📚', badge:'', seoTitle:'Книга Чистый код Мартин купить', meta:'Роберт Мартин "Чистый код". Незаменимая книга для программистов.' }
+];
+
+let cart = [];
+let blacklist = [{ name:'Захаров С. В.', reason:'Мошенничество', date:'10.01.2025' }];
+let orders = [];
+
+function gotoPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  const tabs = ['home','cart','admin','seo'];
+  const idx = tabs.indexOf(name);
+  document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  if (name === 'cart') renderCart();
+  if (name === 'admin') renderAdmin();
+  if (name === 'seo') updateSEO();
+}
+
+function scrollToCatalog() {
+  document.getElementById('catalog').scrollIntoView({ behavior:'smooth' });
+}
+
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = '';
+  products.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'product-card';
+    div.innerHTML = `
+      <div class="product-img">${p.emoji}</div>
+      <div class="product-body">
+        <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+          <div class="product-name">${p.name}</div>
+          ${p.badge === 'new' ? '<span class="badge badge-new">NEW</span>' : p.badge === 'sale' ? '<span class="badge badge-sale">SALE</span>' : ''}
+        </div>
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-footer">
+          <div class="product-price">BYN ${p.price.toLocaleString('ru-RU')} <span>BYN</span></div>
+          <div class="product-stock ${p.stock > 0 ? 'in-stock' : 'out-stock'}">${p.stock > 0 ? '✓ В наличии' : '✗ Нет в наличии'}</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="width:100%; margin-top:10px;" onclick="addToCart(${p.id})" ${p.stock === 0 ? 'disabled' : ''}>
+          ${p.stock === 0 ? 'Нет в наличии' : '🛒 В корзину'}
+        </button>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+  document.getElementById('product-count-label').textContent = products.length + ' товаров';
+  document.getElementById('stat-products').textContent = products.length;
+}
+
+function addToCart(id) {
+  const prod = products.find(p => p.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...prod, qty: 1 });
+  updateCartCount();
+  showNotif('✅', `"${prod.name}" добавлен в корзину`, 'success');
+}
+
+function updateCartCount() {
+  const total = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('cart-count').textContent = total;
+}
+
+function renderCart() {
+  const list = document.getElementById('cart-items-list');
+  if (cart.length === 0) {
+    document.getElementById('cart-empty').style.display = 'block';
+    document.getElementById('cart-content').style.display = 'none';
+    return;
+  }
+  document.getElementById('cart-empty').style.display = 'none';
+  document.getElementById('cart-content').style.display = 'block';
+  list.innerHTML = '';
+  let total = 0;
+  cart.forEach(item => {
+    total += item.price * item.qty;
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">BYN ${item.price.toLocaleString('ru-RU')} за шт.</div>
+      </div>
+      <div class="qty-controls">
+        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+        <span class="qty-num">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+      </div>
+      <div style="font-family:var(--font-head); font-size:15px; color:var(--accent); min-width:90px; text-align:right;">BYN ${(item.price * item.qty).toLocaleString('ru-RU')}</div>
+      <button class="qty-btn" onclick="removeFromCart(${item.id})" style="color:var(--danger); margin-left:4px;">✕</button>
+    `;
+    list.appendChild(div);
+  });
+  document.getElementById('cart-total-price').textContent = 'BYN ' + total.toLocaleString('ru-RU');
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  updateCartCount();
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartCount();
+  renderCart();
+}
+
+function placeOrder() {
+  const name = document.getElementById('pay-name').value.trim();
+  const email = document.getElementById('pay-email').value.trim();
+  if (!name || !email) { showNotif('❌', 'Заполните имя и email', 'error'); return; }
+  if (cart.length === 0) { showNotif('❌', 'Корзина пуста', 'error'); return; }
+
+  const isBlacklisted = blacklist.some(b => b.name.toLowerCase().includes(name.toLowerCase()));
+  if (isBlacklisted) {
+    showNotif('🚫', 'Клиент в чёрном списке. Заказ отклонён.', 'error');
+    return;
+  }
+
+  const orderNum = 'ORD-' + Math.floor(Math.random()*90000+10000);
+  const total = cart.reduce((s,c) => s + c.price*c.qty, 0);
+  orders.push({ client: name, total, status: 'paid', num: orderNum });
+
+  document.getElementById('stat-orders').textContent = 12 + orders.length;
+  const revBase = 29400 + total;
+  document.getElementById('stat-revenue').textContent = 'BYN ' + revBase.toLocaleString('ru-RU');
+
+  cart = [];
+  updateCartCount();
+
+  document.getElementById('order-num').textContent = orderNum;
+  document.getElementById('order-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('order-modal').classList.remove('open');
+}
+
+function addProduct() {
+  const name = document.getElementById('new-name').value.trim();
+  const price = parseInt(document.getElementById('new-price').value);
+  const stock = parseInt(document.getElementById('new-stock').value);
+  const cat = document.getElementById('new-cat').value;
+  const emoji = document.getElementById('new-emoji').value;
+  const seoTitle = document.getElementById('new-seo-title').value.trim();
+  const meta = document.getElementById('new-meta').value.trim();
+
+  if (!name || !price || !stock) { showNotif('❌', 'Заполните обязательные поля', 'error'); return; }
+
+  const newProd = { id: Date.now(), name, price, stock, cat, emoji, badge: 'new', seoTitle: seoTitle || name, meta: meta || '' };
+  products.push(newProd);
+  renderProducts();
+  updateSEO();
+
+  ['new-name','new-price','new-stock','new-seo-title','new-meta'].forEach(id => document.getElementById(id).value = '');
+  showNotif('✅', `Товар "${name}" добавлен в каталог`, 'success');
+}
+
+function renderAdmin() {
+  const tbody = document.getElementById('orders-table');
+  const newRows = orders.map(o => `<tr><td>${o.client}</td><td>BYN ${o.total.toLocaleString('ru-RU')}</td><td><span class="status-pill status-paid">Оплачено</span></td><td></td></tr>`).join('');
+  const base = `<tr><td>Петров А.</td><td>BYN 148</td><td><span class="status-pill status-paid">Оплачено</span></td><td></td></tr>
+<tr><td>Смирнова Е.</td><td>BYN 437</td><td><span class="status-pill status-paid">Оплачено</span></td><td></td></tr>
+<tr><td>Козлов И.</td><td>BYN 133</td><td><span class="status-pill status-pending">Ожидание</span></td><td><button class="btn btn-danger btn-sm" onclick="addToBlacklist('Козлов И.', 'Не оплатил заказ №3')">В ЧС</button></td></tr>
+<tr><td>Новиков С.</td><td>BYN 311</td><td><span class="status-pill status-pending">Ожидание</span></td><td><button class="btn btn-danger btn-sm" onclick="addToBlacklist('Новиков С.', 'Отказался от оплаты')">В ЧС</button></td></tr>`;
+  tbody.innerHTML = base + newRows;
+}
+
+function addToBlacklist(name, reason) {
+  if (blacklist.find(b => b.name === name)) { showNotif('⚠️', 'Уже в чёрном списке', 'error'); return; }
+  blacklist.push({ name, reason, date: new Date().toLocaleDateString('ru-RU') });
+  renderBlacklist();
+  showNotif('🚫', `${name} добавлен в чёрный список`, 'error');
+}
+
+function manualBlacklist() {
+  const name = document.getElementById('bl-name').value.trim();
+  const reason = document.getElementById('bl-reason').value.trim();
+  if (!name) { showNotif('❌', 'Введите имя клиента', 'error'); return; }
+  addToBlacklist(name, reason || 'Нарушение условий');
+  document.getElementById('bl-name').value = '';
+  document.getElementById('bl-reason').value = '';
+}
+
+function renderBlacklist() {
+  const div = document.getElementById('blacklist-items');
+  div.innerHTML = blacklist.map(b => {
+    const initials = b.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    return `<div class="blacklist-item">
+      <div class="blacklist-info">
+        <div class="blacklist-avatar">${initials}</div>
+        <div>
+          <div class="blacklist-name">${b.name}</div>
+          <div class="blacklist-reason">Причина: ${b.reason} · Добавлен: ${b.date}</div>
+        </div>
+      </div>
+      <span class="status-pill status-blocked">Заблокирован</span>
+    </div>`;
+  }).join('');
+}
+
+function updateSEO() {
+  document.getElementById('seo-indexed').textContent = products.length + ' стр.';
+  document.getElementById('seo-keywords').textContent = Math.min(products.length * 3, 99);
+}
+
+function showNotif(icon, text, type) {
+  const n = document.getElementById('notif');
+  document.getElementById('notif-icon').textContent = icon;
+  document.getElementById('notif-text').textContent = text;
+  n.className = 'notif ' + (type || '');
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+renderProducts();
+renderAdmin();
+</script>
+</body>
+</html>

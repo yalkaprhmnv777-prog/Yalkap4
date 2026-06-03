@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+    <proxies>
+        <!-- Proxy defined by NetBeans IDE -->
+        <proxy>
+            <id>netbeans-default-proxy</id>
+            <active>false</active>
+            <protocol>http</protocol>
+            <host>proxy.main.psu5</host>
+            <port>3128</port>
+        </proxy>
+        <proxy>
+            <id>netbeans-default-proxy</id>
+            <active>false</active>
+            <protocol>http</protocol>
+            <host>proxy.main.psu5</host>
+            <port>3 128</port>
+            <!-- Proxy exclusion list: separate by pipe-symbol, e.g. 127.0.0.8|localhost -->
+            <nonProxyHosts>localhost|127.0.0.0/8|localhost.localdomain|127.0.0.1|[::1]</nonProxyHosts> 
+        </proxy>
+    </proxies>
+</settings>
